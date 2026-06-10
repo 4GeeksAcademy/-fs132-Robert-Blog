@@ -29,7 +29,7 @@ export const Details = ({ type }) => {
             <div className="col">
                 <div className="d-flex align-items-center gap-3">
                     <h1>{item.name}</h1>
-                    <FavoriteButton item={item} />
+                    <FavoriteButton item={item} type={type} />
                 </div>
                 <hr />
 

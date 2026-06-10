@@ -8,10 +8,18 @@ import { loadData } from "../api/dragonball.api"
 
 // Base component that maintains the navbar and footer throughout the page and the scroll to top functionality.
 export const Layout = () => {
-    const {dispatch} = useGlobalReducer();
-    useEffect (() =>{
-        loadData(dispatch)
-    },[]);
+    const { store, dispatch } = useGlobalReducer();
+
+    useEffect(() => {
+        if (store.characters.length === 0) {
+            loadData(dispatch);
+        }
+    }, []);
+
+    useEffect(() => {
+        localStorage.setItem("store", JSON.stringify(store));
+    }, [store]);
+
     return (
         <ScrollToTop>
             <Navbar />

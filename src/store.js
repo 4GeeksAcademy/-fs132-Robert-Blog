@@ -1,4 +1,7 @@
 export const initialStore = () => {
+  const saved = localStorage.getItem("store");
+  if (saved) return JSON.parse(saved);
+
   return {
     characters: [],
     planets: [],
@@ -17,7 +20,9 @@ export default function storeReducer(store, action = {}) {
     case "remove_favorite":
       return {
         ...store,
-        favorites: store.favorites.filter((fav) => fav.id !== action.payload.id)
+        favorites: store.favorites.filter(
+          (fav) => !(fav.id === action.payload.id && fav.type === action.payload.type)
+        )
       }
     case "loadCharacters":
       return {
