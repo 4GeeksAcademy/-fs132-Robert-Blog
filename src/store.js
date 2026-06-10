@@ -1,25 +1,35 @@
 export const initialStore = () => {
   return {
     characters: [],
-    episodes: [],
-    locations: [],
+    planets: [],
+    transformations: [],
     favorites: [],
   }
 }
 
 export default function storeReducer(store, action = {}) {
   switch (action.type) {
+    case "add_favorite":
+      return {
+        ...store,
+        favorites: [...store.favorites, action.payload]
+      }
+    case "remove_favorite":
+      return {
+        ...store,
+        favorites: store.favorites.filter((fav) => fav.id !== action.payload.id)
+      }
     case "loadCharacters":
       return {
         ...store, characters: action.payload
       }
-    case "loadLocations":
+    case "loadPlanets":
       return {
-        ...store, locations: action.payload
+        ...store, planets: action.payload
       }
-    case "loadEpisodes":
+    case "loadTransformations":
       return {
-        ...store, episodes: action.payload
+        ...store, transformations: action.payload
       }
     default:
       throw Error('Unknown action.');

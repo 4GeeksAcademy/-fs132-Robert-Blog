@@ -1,15 +1,19 @@
 import useGlobalReducer from "../hooks/useGlobalReducer";
+
 export const FavoriteButton = ({ item }) => {
-    const { store, dispach } = useGlobalReducer();
+    const { store, dispatch } = useGlobalReducer();
+
     const isFav = store.favorites.some((fav) => fav.id === item.id);
+
     const toggle = () => {
-        dispach({
+        dispatch({
             type: isFav ? "remove_favorite" : "add_favorite",
             payload: item,
         });
     };
+
     return (
-        <button onClick={toggle} className="text-lg">
+        <button onClick={toggle} className="btn">
             {isFav ? "❤️" : "🤍"}
         </button>
     );

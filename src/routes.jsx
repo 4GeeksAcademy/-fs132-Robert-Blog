@@ -8,8 +8,8 @@ import {
 import { Layout } from "./pages/Layout";
 import { Home } from "./pages/Home";
 import { Characters } from "./pages/Characters";
-import { Episodes } from "./pages/Episodes";
-import { Locations } from "./pages/Locations";
+import { Planets} from "./pages/Planets";
+import { Transformations } from "./pages/Transformations";
 import { Details } from "./components/Details";
 
 
@@ -30,11 +30,11 @@ export const router = createBrowserRouter(
       <Route path="/characters" element={<Characters />} />
       <Route path="/character/:id" element={<Details type="character" />} />
 
-      <Route path="/episodes" element={<Episodes />} />
-      <Route path="/episode/:id" element={<Details type="episode" />} />
+      <Route path="/planets" element={<Planets />} />
+      <Route path="/planet/:id" element={<Details type="planet" />} />
 
-      <Route path="/locations" element={<Locations />} />
-      <Route path="/location/:id" element={<Details type="location" />} />
+      <Route path="/transformations" element={<Transformations />} />
+      <Route path="/transformation/:id" element={<Details type="transformation" />} />
 
     </Route>
   )

@@ -3,7 +3,7 @@ import ScrollToTop from "../components/ScrollToTop"
 import { Navbar } from "../components/Navbar"
 import { useEffect } from "react"
 import useGlobalReducer from "../hooks/useGlobalReducer"
-import { loadData } from "../api/rickAndMorty.api"
+import { loadData } from "../api/dragonball.api"
 
 
 // Base component that maintains the navbar and footer throughout the page and the scroll to top functionality.
